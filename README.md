@@ -1,30 +1,33 @@
 # Minecraft Realistic — TLauncher / Fabric 1.20.1
 
-A client-side realistic Minecraft setup for **Minecraft Java 1.20.1 + Fabric**, prepared with TLauncher users in mind.
+A client-side visual Minecraft setup for **Minecraft Java 1.20.1 + Fabric**, with instructions for TLauncher.
 
 ## Start here
 
-1. Open [TLAUNCHER.md](TLAUNCHER.md) for the TLauncher-specific setup.
-2. Check [MODS.md](MODS.md) for the Fabric 1.20.1 mod list.
-3. Check [RESOURCEPACKS.md](RESOURCEPACKS.md) for shaders and textures.
-4. Use [INSTALL.md](INSTALL.md) for Windows installation and troubleshooting.
+1. Open [TLAUNCHER.md](TLAUNCHER.md) to create the correct launcher profile.
+2. Open [the version folder](realistic/fabric/1.20.1/) to browse the organized pack.
+3. Check [MODS.md](MODS.md) for mod names, version links, and dependencies.
+4. Check [RESOURCEPACKS.md](RESOURCEPACKS.md) for textures, entity animations, and shaders.
+5. Use [INSTALL.md](INSTALL.md) for installation and troubleshooting.
 
-## TLauncher profile
+## Folder layout
 
-Create a separate **Fabric 1.20.1** profile/modpack in TLauncher. Keep this pack separate from Forge, NeoForge, and other Minecraft versions. TLauncher versions and menu labels can differ; see the official [TLauncher Fabric guide](https://tlauncher.ru/how-install-fabric.html).
+```text
+realistic/
+└── fabric/
+    └── 1.20.1/
+        ├── mods/
+        ├── shaders/
+        └── resourcepacks/
+```
 
-## Project files
+The folders in the repository are for organizing downloaded files. For the game to load them, copy the files into the matching folders inside the **active TLauncher profile's game directory**.
 
-- TLAUNCHER.md — how to create and use the TLauncher profile
-- MODS.md — recommended mods and version notes
-- RESOURCEPACKS.md — textures, entity models, and shaders
-- INSTALL.md — Windows installation and troubleshooting
-
-## Important
-
-This repository contains setup notes and links, **not third-party mod or resource-pack files**. Download each file from its creator's official page and check that it explicitly supports **Minecraft 1.20.1 + Fabric**.
-
-The mod list is a starting profile, not a claim that every combination has been runtime-tested together. Back up worlds before changing mods. Add optional mods one at a time.
+| Repository folder | TLauncher game folder | What belongs there |
+|---|---|---|
+| `mods/` | `mods/` | Fabric mod `.jar` files |
+| `shaders/` | `shaderpacks/` | Shader-pack `.zip` files |
+| `resourcepacks/` | `resourcepacks/` | Resource-pack `.zip` files |
 
 ## Target profile
 
@@ -36,4 +39,10 @@ The mod list is a starting profile, not a claim that every combination has been 
 | Renderer | Sodium |
 | Shader loader | Iris |
 | Shader | Complementary Reimagined |
-| Main texture pack | Patrix 32x for Minecraft 1.20 |
+| Main texture pack | Patrix 32x |
+
+## Important
+
+This repository contains organization folders, setup notes, and links — **not third-party mod or resource-pack downloads**. Download files from their creators' official project pages and check that each file supports Minecraft 1.20.1 and Fabric where applicable.
+
+The listed mods have not been runtime-tested together as one complete pack. Add mods gradually, read dependency notes, and back up worlds before changing the setup.
