@@ -1,14 +1,15 @@
 # Our Mods — Fabric 1.20.1
 
-This folder is reserved for original Minecraft Realistic mod builds.
+This folder contains original Minecraft Realistic mod development.
 
-## Development
+## Current module
 
-- Mod loader: Fabric
-- Minecraft version: 1.20.1
-- Source code and build configuration will be added here as development begins.
-- Only our own compiled mod JAR files belong in this folder.
+- [Realistic Core](realistic-core/) — original Fabric client mod.
+- Current feature: press **H** in-game to toggle Cinematic Mode (hide/restore the HUD).
+- Target: Minecraft Java 1.20.1, Fabric, Java 17.
 
-## Status
+## Build
 
-No original mod build has been added yet. Do not place third-party mods here.
+Open the `realistic-core` folder and run `gradle build` with Java 17 and Gradle 8.6. GitHub Actions also builds the mod and publishes the JAR as a workflow artifact when the module changes.
+
+Only original project code belongs here. Do not add third-party mods.
