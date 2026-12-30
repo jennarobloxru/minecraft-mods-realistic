@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "realistic_core",
-  "version": "${version}",
+  "version": "0.1.1",
   "name": "Minecraft Realistic Core",
   "description": "Original client-side realism features developed for the Minecraft Realistic project.",
   "authors": ["Minecraft Realistic Team"],
@@ -12,9 +12,6 @@
       "com.jennarobloxru.realistic.RealisticCoreClient"
     ]
   },
-  "mixins": [
-    "realistic_core.mixins.json"
-  ],
   "depends": {
     "fabricloader": ">=0.15.0",
     "minecraft": "1.20.1",
