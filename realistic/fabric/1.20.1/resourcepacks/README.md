@@ -1,16 +1,12 @@
-# Resource Packs — Fabric 1.20.1
+# Our Resource Packs — Fabric 1.20.1
 
-This folder is for resource-pack ZIP files. Download packs from their creators' project pages.
+This folder is reserved for original Minecraft Realistic resource packs.
 
-## Recommended packs
+Planned contents:
+- Original block and item textures.
+- Original entity textures and models.
+- Our own resource-pack metadata and files.
 
-| Pack | Download page | Notes |
-|---|---|---|
-| Patrix 32x | https://www.curseforge.com/minecraft/texture-packs/patrix-32x/files/all?page=1&version=1.20.1 | Select the 1.20 / 32x release. |
-| Fresh Animations | https://www.curseforge.com/minecraft/texture-packs/fresh-animations | Requires compatible Entity Model Features (EMF) and Entity Texture Features (ETF) mods. |
+Only assets created for this project belong here. No third-party resource packs or copied textures.
 
-## Install in TLauncher
-
-Copy the downloaded resource-pack ZIP files into the active profile's `resourcepacks` folder. Enable them from Options → Resource Packs.
-
-Keep ZIP files intact unless the pack creator says otherwise. See [the full visual-pack guide](../../../RESOURCEPACKS.md).
+**Status:** development has not added a finished resource pack yet.
