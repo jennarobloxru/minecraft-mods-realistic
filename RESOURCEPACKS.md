@@ -1,25 +1,29 @@
-# Resource packs and shaders
+# Our Resource Packs and Shaders
 
-## Recommended visual profile
+All visual assets in Minecraft Realistic will be created by us.
 
-| Type | Pack | Version / notes |
-|---|---|---|
-| Shader | [Complementary Reimagined](https://www.complementary.dev/reimagined/) | Choose a release compatible with Minecraft 1.20.1 and Iris. The official site also offers Complementary Unbound, whose defaults aim for a more realistic look. |
-| Textures | [Patrix 32x](https://www.curseforge.com/minecraft/texture-packs/patrix-32x/files/all?page=1&version=1.20.1) | Choose the **Patrix 1.20 32x** file. The 1.20.1 files are listed on the project's files page. |
-| Entity animations | [Fresh Animations](https://www.curseforge.com/minecraft/texture-packs/fresh-animations) | Resource pack, not a mod. Use with compatible EMF and ETF versions; check the pack's own requirements. |
+## Resource packs
 
-## Installation folders
+Planned work:
+- Original block and item textures.
+- Original entity textures and models.
+- Consistent realistic visual style.
+- Testing and optimization for Minecraft 1.20.1.
 
-- Shader archive (.zip) → shaderpacks/
-- Resource pack archive (.zip) → resourcepacks/
+## Shaders
 
-Do not unzip shader packs unless the creator's instructions explicitly say otherwise. Enable the packs in the in-game menus.
+Planned work:
+- Original lighting and atmosphere effects.
+- Original water and sky rendering.
+- Performance options for different computers.
 
-## Order and compatibility
+## Rules
 
-1. Enable Patrix and any optional texture add-ons in the resource-pack menu.
-2. Enable Fresh Animations only after EMF and ETF are installed.
-3. Select Complementary Reimagined in Iris' Shader Packs menu.
-4. If textures or animations look wrong, disable add-ons one at a time to identify the conflict.
+- No third-party resource packs.
+- No downloaded shader packs.
+- Do not copy other creators' textures or assets.
+- Keep source files and development notes in the repository.
 
-Patrix files are distributed by their creator and are not included in this repository. Respect the creator's license and download terms.
+## Status
+
+The folders are ready, but original assets have not yet been added. This page will be updated as development progresses.
