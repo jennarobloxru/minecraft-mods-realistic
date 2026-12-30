@@ -1,10 +1,17 @@
 # Shaders — Fabric 1.20.1
 
-Place shader-pack archives (`.zip`) in this folder.
+This folder is for shader-pack ZIP files. Shader packs are separate from mods and need Iris installed.
 
-- Use Iris for shader support with this Fabric profile.
-- Check the recommended shader and compatibility notes in the root [RESOURCEPACKS.md](../../../../RESOURCEPACKS.md).
-- Copy shader archives into the active TLauncher profile's `shaderpacks` folder.
-- Keep shader ZIP files intact unless the shader creator's instructions say otherwise.
+## Recommended shader
 
-Note: Minecraft uses the folder name `shaderpacks` in its game directory. This repository folder is named `shaders` only to keep the project easy to browse.
+**Complementary Reimagined**
+
+Official download page: https://www.complementary.dev/reimagined/
+
+Choose a release compatible with Minecraft 1.20.1 and the installed Iris version. Download the ZIP and place it in this folder.
+
+## Install in TLauncher
+
+Copy the shader ZIP into the active profile's `shaderpacks` folder. In Minecraft, open Video Settings → Shader Packs (Iris) and select it.
+
+Do not extract the ZIP unless the creator's instructions explicitly require it. See [the full visual-pack guide](../../../RESOURCEPACKS.md).
