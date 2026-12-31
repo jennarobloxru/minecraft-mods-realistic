@@ -3,7 +3,7 @@
   "id": "transparent_panorama",
   "version": "${version}",
   "name": "Transparent Panorama",
-  "description": "Replaces the dirt menu background with Minecraft's rotating panorama.",
+  "description": "Replaces vanilla menu backgrounds with an original custom sunset panorama.",
   "authors": ["JennaRobloxRU"],
   "environment": "client",
   "entrypoints": {
