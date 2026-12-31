@@ -36,14 +36,14 @@ jobs:
         run: gradle --no-daemon build
 
       - name: Package source ZIP
-        run: zip -r transparent-panorama-1.0.5-source.zip . -x "./.gradle/*" "./build/*"
+        run: zip -r transparent-panorama-1.0.6-source.zip . -x "./.gradle/*" "./build/*"
 
       - name: Upload JAR and source ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: transparent-panorama-1.0.5
+          name: transparent-panorama-1.0.6
           path: |
-            realistic/fabric/1.20.1/mods/transparent-panorama/build/libs/transparent-panorama-1.0.5.jar
-            realistic/fabric/1.20.1/mods/transparent-panorama/transparent-panorama-1.0.5-source.zip
+            realistic/fabric/1.20.1/mods/transparent-panorama/build/libs/transparent-panorama-1.0.6.jar
+            realistic/fabric/1.20.1/mods/transparent-panorama/transparent-panorama-1.0.6-source.zip
           if-no-files-found: error
           retention-days: 30
