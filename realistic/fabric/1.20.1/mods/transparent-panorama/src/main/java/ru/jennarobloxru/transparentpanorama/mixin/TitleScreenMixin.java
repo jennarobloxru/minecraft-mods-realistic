@@ -12,9 +12,17 @@ import ru.jennarobloxru.transparentpanorama.PanoramaRenderer;
 
 @Mixin(TitleScreen.class)
 public abstract class TitleScreenMixin {
+    /**
+     * Draw the custom panorama exactly where the vanilla cube-map panorama
+     * would have been drawn. This avoids drawing the background once at
+     * method entry and again through other screen background paths.
+     */
     @Inject(
             method = "render(Lnet/minecraft/client/gui/DrawContext;IIF)V",
-            at = @At("HEAD")
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/gui/RotatingCubeMapRenderer;render(FF)V"
+            )
     )
     private void transparentPanorama$drawCustomTitleBackground(
             DrawContext context,
@@ -38,6 +46,6 @@ public abstract class TitleScreenMixin {
             float delta,
             float alpha
     ) {
-        // The custom panorama has already been drawn at the start of render().
+        // Replaced by the custom panorama at the same invocation point.
     }
 }
