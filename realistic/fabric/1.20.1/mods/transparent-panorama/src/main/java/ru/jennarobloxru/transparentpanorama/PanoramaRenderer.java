@@ -1,58 +1,64 @@
 package ru.jennarobloxru.transparentpanorama;
 
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.CubeMapRenderer;
-import net.minecraft.client.gui.RotatingCubeMapRenderer;
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.util.Identifier;
-import net.minecraft.util.Util;
 
 public final class PanoramaRenderer {
     private static final Identifier PANORAMA_TEXTURE =
-            new Identifier("minecraft", "textures/gui/title/background/panorama");
+            new Identifier("transparent_panorama", "textures/gui/menu_panorama.jpg");
 
-    private static CubeMapRenderer cubeMap;
-    private static RotatingCubeMapRenderer rotatingRenderer;
-    private static boolean initialized;
+    private static final int TEXTURE_WIDTH = 800;
+    private static final int TEXTURE_HEIGHT = 450;
 
     private PanoramaRenderer() {
     }
 
     /**
-     * The client texture manager is not available during
-     * ClientModInitializer.onInitializeClient(). Initialize lazily
-     * when a screen is actually being rendered instead.
+     * Draws the custom wide panorama while preserving its aspect ratio.
+     * The source is cropped at the sides or at the top/bottom when needed,
+     * so ultrawide and 4:3 displays do not stretch the landscape.
      */
-    private static void initializeIfNeeded() {
-        if (initialized) {
+    public static void render(DrawContext context) {
+        int screenWidth = context.getScaledWindowWidth();
+        int screenHeight = context.getScaledWindowHeight();
+
+        if (screenWidth <= 0 || screenHeight <= 0) {
             return;
         }
 
-        MinecraftClient client = MinecraftClient.getInstance();
-        if (client == null || client.getTextureManager() == null) {
-            return;
+        float screenAspect = (float) screenWidth / (float) screenHeight;
+        float imageAspect = (float) TEXTURE_WIDTH / (float) TEXTURE_HEIGHT;
+
+        int sourceX = 0;
+        int sourceY = 0;
+        int sourceWidth = TEXTURE_WIDTH;
+        int sourceHeight = TEXTURE_HEIGHT;
+
+        if (screenAspect > imageAspect) {
+            sourceHeight = Math.max(1, Math.min(TEXTURE_HEIGHT,
+                    Math.round(TEXTURE_WIDTH / screenAspect)));
+            sourceY = (TEXTURE_HEIGHT - sourceHeight) / 2;
+        } else if (screenAspect < imageAspect) {
+            sourceWidth = Math.max(1, Math.min(TEXTURE_WIDTH,
+                    Math.round(TEXTURE_HEIGHT * screenAspect)));
+            sourceX = (TEXTURE_WIDTH - sourceWidth) / 2;
         }
 
-        CubeMapRenderer newCubeMap = new CubeMapRenderer(PANORAMA_TEXTURE);
-        RotatingCubeMapRenderer newRotatingRenderer =
-                new RotatingCubeMapRenderer(newCubeMap);
-
-        newCubeMap.loadTexturesAsync(
-                client.getTextureManager(),
-                Util.getMainWorkerExecutor()
+        context.drawTexture(
+                PANORAMA_TEXTURE,
+                0,
+                0,
+                screenWidth,
+                screenHeight,
+                (float) sourceX,
+                (float) sourceY,
+                sourceWidth,
+                sourceHeight,
+                TEXTURE_WIDTH,
+                TEXTURE_HEIGHT
         );
 
-        cubeMap = newCubeMap;
-        rotatingRenderer = newRotatingRenderer;
-        initialized = true;
-    }
-
-    public static void render(float tickDelta) {
-        initializeIfNeeded();
-
-        if (!initialized || rotatingRenderer == null) {
-            return;
-        }
-
-        rotatingRenderer.render(tickDelta, 1.0F);
+        // A gentle dark veil keeps white Minecraft text readable.
+        context.fill(0, 0, screenWidth, screenHeight, 0x26000000);
     }
 }
