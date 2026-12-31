@@ -2,19 +2,19 @@
 
 Client-side Fabric mod for Minecraft 1.20.1 (Java 17).
 
-## Features in 1.0.5
+## Features in 1.0.6
 
-- Draws an original sunset landscape panorama directly in the mod, with no external texture dependency.
-- Replaces the rotating vanilla panorama on the title screen while keeping vanilla buttons and text.
-- Replaces the dirt background on menu screens that use `Screen.renderBackground(DrawContext)`, including world creation, world selection, and options.
-- Disables list dirt backgrounds and horizontal list shadows.
-- Scales the panorama to the current GUI size.
+- Original custom sunset panorama rendered by the mod.
+- Replaces the title-screen vanilla cube-map background at the original panorama draw position.
+- Replaces both Screen.renderBackground and direct Screen.renderBackgroundTexture calls on menu screens while no world is open.
+- Hides list dirt backgrounds and horizontal list shadows without changing list entries.
 - Leaves the in-world pause background unchanged.
 
 ## Installation
 
 1. Install Fabric Loader for Minecraft 1.20.1 and Java 17.
-2. Put `transparent-panorama-1.0.5.jar` into `.minecraft/mods`.
-3. Launch the Fabric 1.20.1 profile.
+2. Remove older Transparent Panorama JARs from `.minecraft/mods`.
+3. Put `transparent-panorama-1.0.6.jar` in `.minecraft/mods`.
+4. Launch the Fabric 1.20.1 profile.
 
-Client-side only. This mod changes menu rendering; it does not change gameplay or world generation.
+Client-side only. It changes menu rendering and does not change gameplay or world generation.
