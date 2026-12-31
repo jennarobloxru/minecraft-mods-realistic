@@ -11,11 +11,6 @@ import ru.jennarobloxru.transparentpanorama.PanoramaRenderer;
 
 @Mixin(Screen.class)
 public abstract class ScreenMixin {
-    /**
-     * Replace the complete vanilla dirt/background pass, rather than only
-     * renderBackgroundTexture(). This covers screens such as Create World,
-     * Select World, and Options that call Screen.renderBackground().
-     */
     @Inject(
             method = "renderBackground(Lnet/minecraft/client/gui/DrawContext;)V",
             at = @At("HEAD"),
@@ -26,8 +21,10 @@ public abstract class ScreenMixin {
             CallbackInfo ci
     ) {
         MinecraftClient client = MinecraftClient.getInstance();
+
+        // Do not replace the in-world pause/menu background.
         if (client.world == null) {
-            PanoramaRenderer.render(client.getTickDelta());
+            PanoramaRenderer.render(context);
             ci.cancel();
         }
     }
