@@ -43,7 +43,7 @@ jobs:
         with:
           name: transparent-panorama-1.0.1
           path: |
-            build/libs/transparent-panorama-1.0.1.jar
-            transparent-panorama-1.0.1-source.zip
+            realistic/fabric/1.20.1/mods/transparent-panorama/build/libs/transparent-panorama-1.0.1.jar
+            realistic/fabric/1.20.1/mods/transparent-panorama/transparent-panorama-1.0.1-source.zip
           if-no-files-found: error
           retention-days: 30
