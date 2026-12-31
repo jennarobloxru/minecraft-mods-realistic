@@ -17,25 +17,38 @@ public final class PanoramaRenderer {
     private PanoramaRenderer() {
     }
 
-    public static void initialize() {
+    /**
+     * The client texture manager is not available during
+     * ClientModInitializer.onInitializeClient(). Initialize lazily
+     * when a screen is actually being rendered instead.
+     */
+    private static void initializeIfNeeded() {
         if (initialized) {
             return;
         }
 
         MinecraftClient client = MinecraftClient.getInstance();
+        if (client == null || client.getTextureManager() == null) {
+            return;
+        }
 
-        cubeMap = new CubeMapRenderer(PANORAMA_TEXTURE);
-        rotatingRenderer = new RotatingCubeMapRenderer(cubeMap);
+        CubeMapRenderer newCubeMap = new CubeMapRenderer(PANORAMA_TEXTURE);
+        RotatingCubeMapRenderer newRotatingRenderer =
+                new RotatingCubeMapRenderer(newCubeMap);
 
-        cubeMap.loadTexturesAsync(
+        newCubeMap.loadTexturesAsync(
                 client.getTextureManager(),
                 Util.getMainWorkerExecutor()
         );
 
+        cubeMap = newCubeMap;
+        rotatingRenderer = newRotatingRenderer;
         initialized = true;
     }
 
     public static void render(float tickDelta) {
+        initializeIfNeeded();
+
         if (!initialized || rotatingRenderer == null) {
             return;
         }
